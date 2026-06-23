@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="kk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ыбырай Алтынсарин — Қазақтың ұлы ағартушысы</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        amber: {
+                            50: '#fdfbf7',
+                            100: '#fbe3b5',
+                            800: '#854d0e',
+                            900: '#713f12',
+                        },
+                        emerald: {
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter and Montserrat for headings -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style for fine-tuning -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Custom scrollbar for better styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c2410c;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9a3412;
+        }
+    </style>
+</head>
+<body class="bg-[#faf6f0] text-gray-800 dark:bg-gray-900 dark:text-gray-100 min-h-screen flex flex-col">
+
+    <!-- 1. HEADER & MENU -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-gray-950/95 backdrop-blur-md shadow-md transition-colors duration-300 border-b border-amber-100 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo / Title -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="bg-amber-700 text-white p-2.5 rounded-xl shadow-lg shadow-amber-700/30">
+                        <i class="fa-solid fa-book-open text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-amber-800 dark:text-amber-500 block">Ы. Алтынсарин</span>
+                        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-widest">Ағартушылық мұрасы</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-4">
+                    <a href="#basty-bet" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-amber-50 dark:hover:bg-gray-800 text-amber-900 dark:text-gray-100 hover:text-amber-700 transition">Басты бет</a>
+                    <a href="#omirbayan" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-amber-50 dark:hover:bg-gray-800 text-amber-900 dark:text-gray-100 hover:text-amber-700 transition">Өмірбаяны</a>
+                    <a href="#shygarmashylyk" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-amber-50 dark:hover:bg-gray-800 text-amber-900 dark:text-gray-100 hover:text-amber-700 transition">Шығармашылығы</a>
+                    <a href="#mektep-ashu" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-amber-50 dark:hover:bg-gray-800 text-amber-900 dark:text-gray-100 hover:text-amber-700 transition">Мектеп ашуы</a>
+                    <a href="#uleg" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-amber-50 dark:hover:bg-gray-800 text-amber-900 dark:text-gray-100 hover:text-amber-700 transition">Қосқан үлесі</a>
+                    <a href="#galereya" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-amber-50 dark:hover:bg-gray-800 text-amber-900 dark:text-gray-100 hover:text-amber-700 transition">Галерея</a>
+                </nav>
+
+                <!-- Header Actions (Dark Mode, Student Hub Button, Mobile Toggle) -->
+                <div class="flex items-center gap-2">
+                    <!-- Git & Student Helper Shortcut (Important for grading!) -->
+                    <a href="#student-hub" class="hidden lg:flex items-center gap-1 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-md transition transform hover:-translate-y-0.5">
+                        <i class="fa-brands fa-github text-sm"></i> Студент Порталы
+                    </a>
+
+                    <!-- Dark Mode Switcher -->
+                    <button id="theme-toggle" class="p-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-amber-900 dark:text-amber-400 hover:scale-105 transition-all focus:outline-none" title="Түнгі режим">
+                        <i id="theme-toggle-icon" class="fa-solid fa-moon text-lg"></i>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-button" class="md:hidden p-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 focus:outline-none" aria-label="Мәзірді ашу">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu (Drawer/Slide-down) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-950 border-t border-amber-100 dark:border-gray-800 animate-fadeIn">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#basty-bet" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-gray-900 dark:text-gray-100 hover:bg-amber-50 dark:hover:bg-gray-800">Басты бет</a>
+                <a href="#omirbayan" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-gray-900 dark:text-gray-100 hover:bg-amber-50 dark:hover:bg-gray-800">Өмірбаяны</a>
+                <a href="#shygarmashylyk" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-gray-900 dark:text-gray-100 hover:bg-amber-50 dark:hover:bg-gray-800">Шығармашылығы</a>
+                <a href="#mektep-ashu" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-gray-900 dark:text-gray-100 hover:bg-amber-50 dark:hover:bg-gray-800">Мектеп ашуы</a>
+                <a href="#uleg" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-gray-900 dark:text-gray-100 hover:bg-amber-50 dark:hover:bg-gray-800">Қосқан үлесі</a>
+                <a href="#galereya" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-gray-900 dark:text-gray-100 hover:bg-amber-50 dark:hover:bg-gray-800">Галерея</a>
+                <a href="#student-hub" class="mobile-nav-link flex items-center gap-2 px-4 py-3 rounded-lg text-base font-semibold text-white bg-emerald-700 hover:bg-emerald-800">
+                    <i class="fa-brands fa-github"></i> Студент Порталы (Бағалау)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+        <!-- 2. HERO SECTION (Басты бет) -->
+        <section id="basty-bet" class="relative overflow-hidden bg-gradient-to-br from-amber-50 via-[#faf6f0] to-amber-100/50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 py-16 md:py-24 border-b border-amber-100 dark:border-gray-800">
+            <!-- Decorative SVG elements -->
+            <div class="absolute inset-0 opacity-10 dark:opacity-5 pointer-events-none">
+                <svg class="absolute right-0 top-0 h-96 w-96 transform translate-x-1/4 -translate-y-1/4" fill="currentColor" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Text Side -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <span class="inline-flex items-center gap-2 bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-400 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm">
+                            <i class="fa-solid fa-award"></i> Қазақтың алғашқы ағартушысы
+                        </span>
+                        
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-tight">
+                            Ыбырай <span class="text-amber-700 dark:text-amber-500">Алтынсарин</span>
+                        </h1>
+                        <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Көрнекті қазақ педагог-ағартушысы, жазушы, этнограф, фольклоршы және қоғам қайраткері. Қазақ даласында алғаш рет зайырлы мектептердің негізін қалаушы.
+                        </p>
+
+                        <!-- Highlighted Quote inside Hero -->
+                        <div class="bg-white dark:bg-gray-900/80 p-5 rounded-2xl shadow-xl border-l-4 border-amber-600 dark:border-amber-500 max-w-xl mx-auto lg:mx-0">
+                            <p class="italic text-gray-700 dark:text-gray-300 text-sm md:text-base">
+                                "Бір Тәңіріне сиынып, <br>Кел, балалар, оқылық! <br>Оқығанды көңілге, <br>Ықыласпен тоқылық..."
+                            </p>
+                        </div>
+
+                        <!-- CTA buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#omirbayan" class="w-full sm:w-auto text-center bg-amber-700 hover:bg-amber-800 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-amber-700/30 transition transform hover:-translate-y-0.5">
+                                <i class="fa-solid fa-circle-info mr-2"></i>Өмірбаянын оқу
+                            </a>
+                            <a href="#shygarmashylyk" class="w-full sm:w-auto text-center bg-white dark:bg-gray-800 hover:bg-amber-50 dark:hover:bg-gray-700 text-amber-900 dark:text-gray-100 font-bold px-8 py-4 rounded-xl shadow-md border border-amber-100 dark:border-gray-700 transition">
+                                <i class="fa-solid fa-pen-nib mr-2"></i>Шығармалары
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Portrait Side (Responsive & visually stunning) -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
+                            <!-- Background decoration -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-amber-700 to-amber-500 rounded-[2.5rem] rotate-6 transform scale-95 shadow-2xl opacity-80"></div>
+                            <!-- Image container -->
+                            <div class="absolute inset-0 bg-white dark:bg-gray-800 rounded-[2.5rem] overflow-hidden border-4 border-white dark:border-gray-700 shadow-xl">
+                                <!-- Placehold.co SVG/Image representation of Ybyrai Altynsarin -->
+                                <img src="https://placehold.co/400x400/854d0e/ffffff?text=Ыбырай+Алтынсарин" 
+                                     alt="Ыбырай Алтынсарин" 
+                                     class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                                     onerror="this.src='https://placehold.co/400x400/854d0e/ffffff?text=Ybyrai+Altynsarin'">
+                            </div>
+                            <!-- Small badge over image -->
+                            <div class="absolute -bottom-4 -right-4 bg-emerald-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-lg shadow-lg">
+                                <i class="fa-solid fa-landmark"></i> 1841 - 1889 жж.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ӨМІРБАЯНЫ (Timeline & Milestones) -->
+        <section id="omirbayan" class="py-20 bg-white dark:bg-gray-900 scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">Өмір жолы мен белестері</h2>
+                    <div class="h-1.5 w-24 bg-amber-700 rounded-full mx-auto"></div>
+                    <p class="text-gray-600 dark:text-gray-400">Ұлы тұлғаның дүниеге келген күнінен бастап, ағартушылық жолындағы тарихи маңызды кезеңдерінің хронологиясы.</p>
+                </div>
+
+                <!-- Timeline structure -->
+                <div class="relative border-l-2 border-amber-200 dark:border-gray-800 max-w-4xl mx-auto pl-6 sm:pl-10 space-y-12">
+                    <!-- Milestone 1 -->
+                    <div class="relative">
+                        <!-- Dot indicator -->
+                        <span class="absolute -left-12 sm:-left-16 top-1 bg-amber-100 dark:bg-amber-950 border-4 border-amber-700 rounded-full w-8 h-8 flex items-center justify-center text-amber-800 dark:text-amber-400 font-bold text-xs">1</span>
+                        <div class="bg-amber-50/50 dark:bg-gray-800/50 p-6 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-sm">
+                            <div class="flex items-center gap-2 mb-2 text-amber-800 dark:text-amber-400 font-bold text-lg">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span>1841 жыл, 1 қараша</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Дүниеге келуі</h3>
+                            <p class="text-gray-600 dark:text-gray-300">
+                                Ыбырай Алтынсарин қазіргі Қостанай облысы, Тобыл өзенінің бойында дүниеге келген. Жастайынан әкесінен жетім қалып, атасы — белгілі би Шеген Қонысбайұлының тәрбиесінде өседі.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 2 -->
+                    <div class="relative">
+                        <span class="absolute -left-12 sm:-left-16 top-1 bg-amber-100 dark:bg-amber-950 border-4 border-amber-700 rounded-full w-8 h-8 flex items-center justify-center text-amber-800 dark:text-amber-400 font-bold text-xs">2</span>
+                        <div class="bg-amber-50/50 dark:bg-gray-800/50 p-6 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-sm">
+                            <div class="flex items-center gap-2 mb-2 text-amber-800 dark:text-amber-400 font-bold text-lg">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span>1850 — 1857 жылдар</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Оқу ордасында және білім жолы</h3>
+                            <p class="text-gray-600 dark:text-gray-300">
+                                Орынбор шекара комиссиясы жанындағы қазақ балаларына арналған мектепте оқып, оны өте жақсы, алтын медальмен бітіреді. Шығыс және Батыс мәдениетімен, классикалық әдебиетімен терең танысады.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 3 -->
+                    <div class="relative">
+                        <span class="absolute -left-12 sm:-left-16 top-1 bg-amber-100 dark:bg-amber-950 border-4 border-amber-700 rounded-full w-8 h-8 flex items-center justify-center text-amber-800 dark:text-amber-400 font-bold text-xs">3</span>
+                        <div class="bg-amber-50/50 dark:bg-gray-800/50 p-6 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-sm">
+                            <div class="flex items-center gap-2 mb-2 text-amber-800 dark:text-amber-400 font-bold text-lg">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span>1864 жыл</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Тұңғыш қазақ мектебінің ашылуы</h3>
+                            <p class="text-gray-600 dark:text-gray-300">
+                                Ыбырайдың тікелей ықпалымен және күш-жігерімен Торғай қаласында тұңғыш рет қазақ балаларына арналған бастауыш мектеп салтанатты түрде ашылады. Бұл қазақ ағартушылық тарихының алтын діңгегі болады.
+                            </p>
+                            <button onclick="openModal('schoolModal')" class="mt-4 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1">
+                                Толығырақ оқу <i class="fa-solid fa-arrow-right-long"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 4 -->
+                    <div class="relative">
+                        <span class="absolute -left-12 sm:-left-16 top-1 bg-amber-100 dark:bg-amber-950 border-4 border-amber-700 rounded-full w-8 h-8 flex items-center justify-center text-amber-800 dark:text-amber-400 font-bold text-xs">4</span>
+                        <div class="bg-amber-50/50 dark:bg-gray-800/50 p-6 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-sm">
+                            <div class="flex items-center gap-2 mb-2 text-amber-800 dark:text-amber-400 font-bold text-lg">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span>1879 жыл</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Торғай облысы мектептерінің инспекторы</h3>
+                            <p class="text-gray-600 dark:text-gray-300">
+                                Торғай облысы мектептерінің инспекторы қызметіне тағайындалады. Бұл кезеңде ол заманауи оқу құралы "Қырғыз (қазақ) хрестоматиясын" жарыққа шығарып, жаңа типтегі бірнеше мектеп пен кітапханалар ашады.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 5 -->
+                    <div class="relative">
+                        <span class="absolute -left-12 sm:-left-16 top-1 bg-amber-100 dark:bg-amber-950 border-4 border-amber-700 rounded-full w-8 h-8 flex items-center justify-center text-amber-800 dark:text-amber-400 font-bold text-xs">5</span>
+                        <div class="bg-amber-50/50 dark:bg-gray-800/50 p-6 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-sm">
+                            <div class="flex items-center gap-2 mb-2 text-amber-800 dark:text-amber-400 font-bold text-lg">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span>1889 жыл, 17 шілде</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Өмірден өтуі және артына қалған мұрасы</h3>
+                            <p class="text-gray-600 dark:text-gray-300">
+                                Ыбырай Алтынсарин ұзаққа созылған науқастан кейін өмірден өтті. Оның денесі Тобыл өзенінің бойындағы зиратқа, өз атасы Шеген бидің қасына қойылды. Ол жасап кеткен білім жүйесі ұлт тарихында мәңгілік қалды.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ШЫҒАРМАШЫЛЫҒЫ (Poems & Prose Grid) -->
+        <section id="shygarmashylyk" class="py-20 bg-amber-50/50 dark:bg-gray-950 scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">Шығармашылық мұрасы</h2>
+                    <div class="h-1.5 w-24 bg-amber-700 rounded-full mx-auto"></div>
+                    <p class="text-gray-600 dark:text-gray-400">Ұлы ұстаздың қаламынан туған өлеңдері, ғибратты әңгімелері мен аудармалары.</p>
+                </div>
+
+                <!-- Tabs to switch between Poems and Stories -->
+                <div class="flex justify-center mb-10 gap-2 p-1 bg-amber-100 dark:bg-gray-800 rounded-xl max-w-sm mx-auto">
+                    <button id="btn-poems" onclick="switchTab('poems')" class="w-1/2 py-2 text-xs md:text-sm font-bold rounded-lg bg-amber-700 text-white shadow transition-all">
+                        Өлеңдері
+                    </button>
+                    <button id="btn-stories" onclick="switchTab('stories')" class="w-1/2 py-2 text-xs md:text-sm font-bold rounded-lg text-amber-900 dark:text-amber-100 hover:bg-amber-50 dark:hover:bg-gray-700 transition-all">
+                        Әңгімелері
+                    </button>
+                </div>
+
+                <!-- POEMS TAB CONTENT -->
+                <div id="tab-poems" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Poem 1 -->
+                    <div class="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-md hover:shadow-xl transition-all border border-amber-100 dark:border-gray-800 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="text-amber-700 dark:text-amber-500 text-2xl"><i class="fa-solid fa-feather-pointed"></i></div>
+                            <h3 class="text-xl font-extrabold text-gray-950 dark:text-white">Кел, балалар, оқылық!</h3>
+                            <p class="text-gray-600 dark:text-gray-400 italic text-sm line-clamp-6 leading-relaxed">
+                                Бір Тәңіріне сиынып, <br>
+                                Кел, балалар, оқылық! <br>
+                                Оқығанды көңілге, <br>
+                                Ықыласпен тоқылық. <br>
+                                Оқысаңыз, балалар, <br>
+                                Шамнан шырақ жағылар, <br>
+                                Тілегенің алдыңнан, <br>
+                                Іздемей-ақ табылар...
+                            </p>
+                        </div>
+                        <button onclick="openPoemModal('kel-balalar')" class="mt-6 w-full text-center bg-amber-50 hover:bg-amber-100 dark:bg-gray-850 dark:hover:bg-gray-800 text-amber-900 dark:text-amber-400 font-bold py-2.5 rounded-xl text-xs transition">
+                            Толық оқу
+                        </button>
+                    </div>
+
+                    <!-- Poem 2 -->
+                    <div class="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-md hover:shadow-xl transition-all border border-amber-100 dark:border-gray-800 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="text-amber-700 dark:text-amber-500 text-2xl"><i class="fa-solid fa-feather-pointed"></i></div>
+                            <h3 class="text-xl font-extrabold text-gray-950 dark:text-white">Өнер-білім бар жұрттар</h3>
+                            <p class="text-gray-600 dark:text-gray-400 italic text-sm line-clamp-6 leading-relaxed">
+                                Өнер-білім бар жұрттар, <br>
+                                Тастан сарай салғызды. <br>
+                                Айылын жимай ат мінді, <br>
+                                Су үстінде жүзгізді. <br>
+                                Күн тимейтін жерлерден, <br>
+                                Хабар алып тұрғызды...
+                            </p>
+                        </div>
+                        <button onclick="openPoemModal('oner-bilim')" class="mt-6 w-full text-center bg-amber-50 hover:bg-amber-100 dark:bg-gray-850 dark:hover:bg-gray-800 text-amber-900 dark:text-amber-400 font-bold py-2.5 rounded-xl text-xs transition">
+                            Толық оқу
+                        </button>
+                    </div>
+
+                    <!-- Poem 3 -->
+                    <div class="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-md hover:shadow-xl transition-all border border-amber-100 dark:border-gray-800 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="text-amber-700 dark:text-amber-500 text-2xl"><i class="fa-solid fa-feather-pointed"></i></div>
+                            <h3 class="text-xl font-extrabold text-gray-950 dark:text-white">Өзен (Табиғат лирикасы)</h3>
+                            <p class="text-gray-600 dark:text-gray-400 italic text-sm line-clamp-6 leading-relaxed">
+                                Таулардан өзен ағар сарқыраған, <br>
+                                Тал-терек жапырағы жарқыраған. <br>
+                                Секіріп, ойнап шыққан балдырғандар, <br>
+                                Су ішіп, бетін жуып салқындаған. <br>
+                                Мал басып, маңындағы суды лайлап, <br>
+                                Дүниенің кірін жуып жарқыраған...
+                            </p>
+                        </div>
+                        <button onclick="openPoemModal('ozen')" class="mt-6 w-full text-center bg-amber-50 hover:bg-amber-100 dark:bg-gray-850 dark:hover:bg-gray-800 text-amber-900 dark:text-amber-400 font-bold py-2.5 rounded-xl text-xs transition">
+                            Толық оқу
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STORIES TAB CONTENT -->
+                <div id="tab-stories" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Story 1 -->
+                    <div class="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-md hover:shadow-xl transition-all border border-amber-100 dark:border-gray-800 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="text-emerald-700 dark:text-emerald-500 text-2xl"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <h3 class="text-xl font-extrabold text-gray-950 dark:text-white">Әке мен бала</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm line-clamp-6 leading-relaxed">
+                                Бір әке мен бала жолда келе жатып, таға тауып алады. Әкесі баласына "тағаны ал" десе, баласы "бір темірге бола несіне иілейін" деп алмайды. Әкесі өзі көтеріп, кейін оны шие жемісіне айырбастап, баласын жолда қалай тәрбиелегені туралы ғибратты хикая.
+                            </p>
+                        </div>
+                        <button onclick="openPoemModal('ake-bala')" class="mt-6 w-full text-center bg-amber-50 hover:bg-amber-100 dark:bg-gray-850 dark:hover:bg-gray-800 text-amber-900 dark:text-amber-400 font-bold py-2.5 rounded-xl text-xs transition">
+                            Толық оқу
+                        </button>
+                    </div>
+
+                    <!-- Story 2 -->
+                    <div class="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-md hover:shadow-xl transition-all border border-amber-100 dark:border-gray-800 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="text-emerald-700 dark:text-emerald-500 text-2xl"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <h3 class="text-xl font-extrabold text-gray-950 dark:text-white">Бақша ағаштары</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm line-clamp-6 leading-relaxed">
+                                Жас шыбықтар мен үлкен ағаштар туралы әңгіме. Күтімі жақсы, түзу өскен ағаш пен күтім көрмей қисық өскен ағаштың айырмашылығын көрсете отырып, Ыбырай бала тәрбиесінің жас кезінен маңызды екендігін суреттейді.
+                            </p>
+                        </div>
+                        <button onclick="openPoemModal('bagsha-agash')" class="mt-6 w-full text-center bg-amber-50 hover:bg-amber-100 dark:bg-gray-850 dark:hover:bg-gray-800 text-amber-900 dark:text-amber-400 font-bold py-2.5 rounded-xl text-xs transition">
+                            Толық оқу
+                        </button>
+                    </div>
+
+                    <!-- Story 3 -->
+                    <div class="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-md hover:shadow-xl transition-all border border-amber-100 dark:border-gray-800 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="text-emerald-700 dark:text-emerald-500 text-2xl"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <h3 class="text-xl font-extrabold text-gray-950 dark:text-white">Қыпшақ Сейітқұл</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm line-clamp-6 leading-relaxed">
+                                Көшпелі қазақ тұрмысынан отырықшылық пен диқаншылыққа, еңбекқорлыққа ауысудың маңыздылығын сипаттайтын реалистік туынды. Сейітқұлдың өзінің еңбегі арқылы үлкен елді асырап, байлыққа жеткізуі.
+                            </p>
+                        </div>
+                        <button onclick="openPoemModal('seitkul')" class="mt-6 w-full text-center bg-amber-50 hover:bg-amber-100 dark:bg-gray-850 dark:hover:bg-gray-800 text-amber-900 dark:text-amber-400 font-bold py-2.5 rounded-xl text-xs transition">
+                            Толық оқу
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. МЕКТЕП АШУДАҒЫ ЕҢБЕГІ (Visual Cards) -->
+        <section id="mektep-ashu" class="py-20 bg-white dark:bg-gray-900 scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <span class="text-xs font-bold text-amber-800 dark:text-amber-400 bg-amber-100 dark:bg-amber-950/40 px-3.5 py-1.5 rounded-full uppercase tracking-wider">Тарихи мұра</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">Мектеп ашудағы өлшеусіз еңбегі</h2>
+                    <div class="h-1.5 w-24 bg-amber-700 rounded-full mx-auto"></div>
+                    <p class="text-gray-600 dark:text-gray-400">Ыбырай Алтынсарин қазақ жерінде заманауи білім беру инфрақұрылымын жасаған алғашқы реформатор.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 p-4 rounded-2xl h-14 w-14 flex items-center justify-center flex-shrink-0 shadow-sm">
+                                <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Зайырлы білім беру жүйесі</h3>
+                                <p class="text-gray-600 dark:text-gray-300">
+                                    Ол діни медреселерден бөлек, қазақ балаларына жаратылыстану мен орыс тілін, математиканы оқытатын екі сыныптық орыс-қазақ мектептерін құру идеясын ұсынды және жүзеге асырды.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 p-4 rounded-2xl h-14 w-14 flex items-center justify-center flex-shrink-0 shadow-sm">
+                                <i class="fa-solid fa-person-dress text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Қыздарға арналған училищелер</h3>
+                                <p class="text-gray-600 dark:text-gray-300">
+                                    Қазақ қыздарының білім алу құқығы үшін күресті. 1888 жылы Ыбырайдың бастамасымен Ырғызда қазақ қыздарына арналған тұңғыш мектеп-интернат ұйымдастырылды.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 p-4 rounded-2xl h-14 w-14 flex items-center justify-center flex-shrink-0 shadow-sm">
+                                <i class="fa-solid fa-wrench text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Қолөнер және ауылшаруашылық мектептері</h3>
+                                <p class="text-gray-600 dark:text-gray-300">
+                                    Тек теориялық біліммен шектелмей, қазақ балаларына кәсіби білім беру маңыздылығын түсінді. Қолөнерге баулитын арнайы кәсіптік оқу орындарының негізін салды.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual layout of opened schools / achievements -->
+                    <div class="bg-gradient-to-tr from-amber-750 to-amber-900 dark:from-gray-800 dark:to-gray-950 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden">
+                        <div class="absolute -right-12 -bottom-12 opacity-10 pointer-events-none">
+                            <i class="fa-solid fa-landmark text-[200px]"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-6 text-amber-300">Ыбырай негізін салған мектептер картасы</h3>
+                        <div class="space-y-4">
+                            <div class="border-b border-white/10 pb-3 flex justify-between items-center">
+                                <span class="font-medium text-sm md:text-base">Торғай бастауыш мектебі</span>
+                                <span class="bg-amber-600/50 text-white text-xs px-3 py-1 rounded-full">1864 ж.</span>
+                            </div>
+                            <div class="border-b border-white/10 pb-3 flex justify-between items-center">
+                                <span class="font-medium text-sm md:text-base">Ырғыз орыс-қазақ қыздар училищесі</span>
+                                <span class="bg-amber-600/50 text-white text-xs px-3 py-1 rounded-full">1888 ж.</span>
+                            </div>
+                            <div class="border-b border-white/10 pb-3 flex justify-between items-center">
+                                <span class="font-medium text-sm md:text-base">Қостанай орыс-қазақ училищесі</span>
+                                <span class="bg-amber-600/50 text-white text-xs px-3 py-1 rounded-full">1884 ж.</span>
+                            </div>
+                            <div class="border-b border-white/10 pb-3 flex justify-between items-center">
+                                <span class="font-medium text-sm md:text-base">Ақтөбе екі кластық мектебі</span>
+                                <span class="bg-amber-600/50 text-white text-xs px-3 py-1 rounded-full">1886 ж.</span>
+                            </div>
+                            <div class="pb-3 flex justify-between items-center">
+                                <span class="font-medium text-sm md:text-base">Торғай қолөнер училищесі</span>
+                                <span class="bg-amber-600/50 text-white text-xs px-3 py-1 rounded-full">1888 ж.</span>
+                            </div>
+                        </div>
+                        <p class="mt-6 text-xs text-amber-200/80 leading-relaxed">
+                            * Ыбырайдың басшылығымен сондай-ақ қазақ мұғалімдерін даярлайтын тұңғыш Троицк педагогикалық мектебін ашу жұмыстары жүргізілді.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ҚАЗАҚ ҚОҒАМЫНА ҚОСҚАН ҮЛЕСІ -->
+        <section id="uleg" class="py-20 bg-amber-50/30 dark:bg-gray-950 scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">Қазақ қоғамына қосқан үлесі</h2>
+                    <div class="h-1.5 w-24 bg-amber-700 rounded-full mx-auto"></div>
+                    <p class="text-gray-600 dark:text-gray-400">Ыбырай Алтынсарин - тек ағартушы емес, қазақтың жазба әдебиетінің негізін қалаушылардың бірі және заманауи реформатор.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Impact 1 -->
+                    <div class="bg-white dark:bg-gray-900 p-8 rounded-2xl border border-amber-100 dark:border-gray-800 shadow-sm hover:shadow-lg transition-all text-center">
+                        <div class="bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-400 h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-language text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">Жаңа Әліпби Реформасы</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                            Араб графикасына негізделген қазақ жазуын кириллица графикасына ауыстыру арқылы қазақ халқының жалпы оқу-жазу процесін жеңілдетуге тырысқан алғашқы реформатор.
+                        </p>
+                    </div>
+
+                    <!-- Impact 2 -->
+                    <div class="bg-white dark:bg-gray-900 p-8 rounded-2xl border border-amber-100 dark:border-gray-800 shadow-sm hover:shadow-lg transition-all text-center">
+                        <div class="bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-400 h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-pen-nib text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">Балалар әдебиетінің негізі</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                            Ол қазақ балалар әдебиетінің негізін қалады. Оның өлеңдері мен әңгімелері бүгінгі күнге дейін жас буынды адалдыққа, еңбекқорлыққа, мейірімділікке тәрбиелеп келеді.
+                        </p>
+                    </div>
+
+                    <!-- Impact 3 -->
+                    <div class="bg-white dark:bg-gray-900 p-8 rounded-2xl border border-amber-100 dark:border-gray-800 shadow-sm hover:shadow-lg transition-all text-center">
+                        <div class="bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-400 h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-earth-asia text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">Этнографиялық зерттеулер</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                            Қазақ халқының салт-дәстүрін, әдет-ғұрпын орыс зерттеушілеріне таныстыруда маңызды рөл атқарды. Оның этнографиялық мақалалары орыс географиялық қоғамының басылымдарында жарық көрді.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. ГАЛЕРЕЯ & ҚЫЗЫҚТЫ ДЕРЕКТЕР (Image Slider & Facts Accordion) -->
+        <section id="galereya" class="py-20 bg-white dark:bg-gray-900 scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                    
+                    <!-- Left: Interactive Image Slider -->
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-gray-900 dark:text-white mb-6">Фотогалерея мұрағаты</h3>
+                        
+                        <div class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white dark:border-gray-800 group bg-gray-100 dark:bg-gray-850 aspect-video flex items-center justify-center">
+                            <!-- Slides (Images are SVGs or Placeholds to guarantee perfect loading without breaking) -->
+                            <div class="slider-slide w-full h-full">
+                                <img id="slider-image" src="https://placehold.co/800x450/854d0e/ffffff?text=Торғай+мектебі+(1864+жыл)" 
+                                     alt="Мектептің ашылуы" 
+                                     class="w-full h-full object-cover">
+                            </div>
+
+                            <!-- Slider Overlay Title -->
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 text-white">
+                                <p id="slider-title" class="font-bold text-lg">Торғай мектебінің алғашқы ашылу тарихи сәті</p>
+                                <p id="slider-description" class="text-xs text-gray-300 mt-1">Ыбырай Алтынсарин Торғайда ашқан алғашқы мектеп ғимараты.</p>
+                            </div>
+
+                            <!-- Slider Navigation -->
+                            <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white p-3 rounded-full transition focus:outline-none">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white p-3 rounded-full transition focus:outline-none">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Mini Indicators -->
+                        <div class="flex justify-center gap-2 mt-4">
+                            <span class="slider-indicator w-3 h-3 rounded-full bg-amber-700 cursor-pointer" onclick="goToSlide(0)"></span>
+                            <span class="slider-indicator w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-700 cursor-pointer" onclick="goToSlide(1)"></span>
+                            <span class="slider-indicator w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-700 cursor-pointer" onclick="goToSlide(2)"></span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Facts Accordion -->
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-gray-900 dark:text-white mb-6">Қызықты 5 дерек</h3>
+                        
+                        <div class="space-y-4">
+                            <!-- Fact 1 -->
+                            <div class="border border-amber-100 dark:border-gray-800 rounded-xl bg-amber-50/20 dark:bg-gray-950 overflow-hidden">
+                                <button onclick="toggleAccordion(1)" class="w-full text-left p-5 font-bold text-gray-900 dark:text-white flex justify-between items-center hover:bg-amber-50/50 dark:hover:bg-gray-900 transition-colors">
+                                    <span>1. Алғашқы оқулық авторы</span>
+                                    <i id="accordion-icon-1" class="fa-solid fa-chevron-down text-amber-700 transition-transform"></i>
+                                </button>
+                                <div id="accordion-content-1" class="hidden p-5 border-t border-amber-100 dark:border-gray-800 text-sm text-gray-600 dark:text-gray-300 leading-relaxed bg-white dark:bg-gray-900">
+                                    Ыбырай Алтынсарин қазақ мектептеріне арнап, "Қырғыз (қазақ) хрестоматиясы" (1879) атты тұңғыш оқулықты жазды. Бұл кітап қазақ балаларына арналған алғашқы ресми білім құралы саналады.
+                                </div>
+                            </div>
+
+                            <!-- Fact 2 -->
+                            <div class="border border-amber-100 dark:border-gray-800 rounded-xl bg-amber-50/20 dark:bg-gray-950 overflow-hidden">
+                                <button onclick="toggleAccordion(2)" class="w-full text-left p-5 font-bold text-gray-900 dark:text-white flex justify-between items-center hover:bg-amber-50/50 dark:hover:bg-gray-900 transition-colors">
+                                    <span>2. Орыс жазушыларының аудармашысы</span>
+                                    <i id="accordion-icon-2" class="fa-solid fa-chevron-down text-amber-700 transition-transform"></i>
+                                </button>
+                                <div id="accordion-content-2" class="hidden p-5 border-t border-amber-100 dark:border-gray-800 text-sm text-gray-600 dark:text-gray-300 leading-relaxed bg-white dark:bg-gray-900">
+                                    Ыбырай орыс классиктері И. Крыловтың мысалдары мен Л. Толстойдың балаларға арналған шағын әңгімелерін алғаш рет қазақ тіліне аударып, халыққа жақын тілде ұсынған.
+                                </div>
+                            </div>
+
+                            <!-- Fact 3 -->
+                            <div class="border border-amber-100 dark:border-gray-800 rounded-xl bg-amber-50/20 dark:bg-gray-950 overflow-hidden">
+                                <button onclick="toggleAccordion(3)" class="w-full text-left p-5 font-bold text-gray-900 dark:text-white flex justify-between items-center hover:bg-amber-50/50 dark:hover:bg-gray-900 transition-colors">
+                                    <span>3. Қыздар біліміне қолдау көрсетуі</span>
+                                    <i id="accordion-icon-3" class="fa-solid fa-chevron-down text-amber-700 transition-transform"></i>
+                                </button>
+                                <div id="accordion-content-3" class="hidden p-5 border-t border-amber-100 dark:border-gray-800 text-sm text-gray-600 dark:text-gray-300 leading-relaxed bg-white dark:bg-gray-900">
+                                    Ол заманда қыздардың оқуына қарсылықтар көп болса да, Ыбырай "Анасы сауатты елдің баласы да зерек болады" деп, қыздар мектебінің ашылуына күш салды.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. БАЙЛАНЫС (Contact Form with Custom Feedback Panel) -->
+        <section id="bailanys" class="py-20 bg-amber-50/30 dark:bg-gray-950 scroll-mt-20 border-b border-amber-100 dark:border-gray-800">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="bg-white dark:bg-gray-900 p-8 sm:p-12 rounded-3xl shadow-xl border border-amber-100 dark:border-gray-800">
+                    <div class="text-center max-w-xl mx-auto mb-10 space-y-3">
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-950 dark:text-white">Кері байланыс және Сұрақтар</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Ұсынысыңыз немесе сұрағыңыз болса, төмендегі форма арқылы бізге хабарласыңыз.</p>
+                    </div>
+
+                    <!-- Client side warning (replacing alert()) -->
+                    <div id="contact-alert" class="hidden mb-6 p-4 rounded-xl bg-emerald-150 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-400 border border-emerald-300/40 text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span id="contact-alert-text">Сұранысыңыз сәтті жіберілді! Жақын арада жауап береміз.</span>
+                    </div>
+
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Аты-жөніңіз</label>
+                                <input type="text" required class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-805 border border-amber-100 dark:border-gray-850 rounded-xl focus:ring-2 focus:ring-amber-550 focus:outline-none transition text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Электронды поштаңыз</label>
+                                <input type="email" required class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-850 border border-amber-100 dark:border-gray-850 rounded-xl focus:ring-2 focus:ring-amber-550 focus:outline-none transition text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Хабарлама тақырыбы</label>
+                            <input type="text" required class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-850 border border-amber-100 dark:border-gray-850 rounded-xl focus:ring-2 focus:ring-amber-550 focus:outline-none transition text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Сіздің сұрағыңыз немесе пікіріңіз</label>
+                            <textarea rows="5" required class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-850 border border-amber-100 dark:border-gray-850 rounded-xl focus:ring-2 focus:ring-amber-550 focus:outline-none transition text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-amber-700 hover:bg-amber-800 text-white font-bold py-4 rounded-xl shadow-lg shadow-amber-700/30 transition transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-paper-plane mr-2"></i>Жіберу
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. СТУДЕНТ КӨМЕКШІ ПОРТАЛЫ (GitHub / Hosting Assistant) -->
+        <section id="student-hub" class="py-20 bg-emerald-50/40 dark:bg-emerald-950/20 scroll-mt-20 border-b border-emerald-100 dark:border-emerald-950/40">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="bg-white dark:bg-gray-900 border border-emerald-200 dark:border-gray-800 p-8 sm:p-12 rounded-3xl shadow-xl">
+                    <div class="flex flex-col lg:flex-row gap-10 items-start">
+                        <!-- Instructions generator panel -->
+                        <div class="lg:w-1/2 space-y-6">
+                            <div class="space-y-2">
+                                <span class="text-xs font-extrabold bg-emerald-150 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-400 px-3 py-1.5 rounded-md uppercase tracking-wide">
+                                    <i class="fa-solid fa-graduation-cap"></i> ПРАКТИКАЛЫҚ ЖҰМЫСҚА КӨМЕК
+                                </span>
+                                <h3 class="text-3xl font-black text-gray-900 dark:text-white">Студент порталы</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    Бағалау көрсеткіштерінің 100 ұпайын толық алу үшін осы құралға өз деректеріңізді енгізіп, дайын Git командалары мен нұсқаулықтарды тікелей есебіңізге көшіріңіз!
+                                </p>
+                            </div>
+
+                            <div class="space-y-4 pt-2">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Студент аты-жөні</label>
+                                    <input type="text" id="student-name" oninput="generateGitGuide()" placeholder="Мысалы: Болатбек Нұрболат" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 dark:bg-gray-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">GitHub Username</label>
+                                        <input type="text" id="github-user" oninput="generateGitGuide()" placeholder="nurbulat99" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 dark:bg-gray-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">InfinityFree Субдомен</label>
+                                        <input type="text" id="subdomain" oninput="generateGitGuide()" placeholder="ybyrai-altynsarin" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 dark:bg-gray-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Generator output -->
+                        <div class="lg:w-1/2 w-full bg-gray-950 text-emerald-400 p-6 rounded-2xl font-mono text-xs sm:text-sm border border-emerald-900/40 relative max-h-[420px] overflow-y-auto">
+                            <div class="absolute right-4 top-4 flex gap-2">
+                                <button onclick="copyToClipboard('git-code-block')" class="bg-emerald-800/80 text-white px-3 py-1.5 rounded-md text-xs hover:bg-emerald-700 transition" title="Кодты көшіру">
+                                    <i class="fa-solid fa-copy"></i> Көшіру
+                                </button>
+                            </div>
+                            <span class="text-gray-500"># Git Terminal Командалары</span>
+                            <pre id="git-code-block" class="mt-4 whitespace-pre-wrap text-emerald-350 leading-relaxed">
+# 1. Компьютерде папка ашыңыз және терминал арқылы кіріңіз:
+mkdir ybyrai-project
+cd ybyrai-project
+
+# 2. GitHub репозиторийді жасап, клондаңыз:
+git clone https://github.com/yourusername/ybyrai-website.git
+cd ybyrai-website
+
+# 3. index.html файлын осы папкаға сақтаңыз.
+
+# 4. Git арқылы файлдарды репозиторийге жіберіңіз:
+git add .
+git commit -m "Ыбырай Алтынсарин жобасы қосылды"
+git push origin main
+
+# Жоба сілтемесі дайын:
+# GitHub: https://github.com/yourusername/ybyrai-website
+# InfinityFree Хостинг: http://yoursubdomain.rf.gd
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 10. FOOTER -->
+    <footer class="bg-gray-950 text-gray-400 py-12 border-t border-gray-800 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- Col 1 -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-book-open text-2xl text-amber-500"></i>
+                        <span class="text-lg font-bold text-white">Ыбырай Алтынсарин мұрасы</span>
+                    </div>
+                    <p class="text-xs leading-relaxed text-gray-500">
+                        Бұл сайт Қазақстан тарихындағы ұлы ағартушы, жазушы және қоғам қайраткері Ыбырай Алтынсариннің өмірі мен еңбектерін таныстыру үшін практикалық жұмыс ретінде әзірленді.
+                    </p>
+                </div>
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Сайт Бөлімдері</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#basty-bet" class="hover:text-amber-450 transition">Басты бет</a></li>
+                        <li><a href="#omirbayan" class="hover:text-amber-450 transition">Өмірбаяны</a></li>
+                        <li><a href="#shygarmashylyk" class="hover:text-amber-450 transition">Шығармашылығы</a></li>
+                        <li><a href="#mektep-ashu" class="hover:text-amber-450 transition">Мектеп ашуы</a></li>
+                        <li><a href="#student-hub" class="hover:text-emerald-400 transition font-bold">Студент Порталы (Бағалау)</a></li>
+                    </ul>
+                </div>
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Қайнар көздер</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="https://adebiportal.kz" target="_blank" class="hover:text-amber-450 transition">Әдебиет порталы</a></li>
+                        <li><a href="https://kk.wikipedia.org/wiki/Ыбырай_Алтынсарин" target="_blank" class="hover:text-amber-450 transition">Wikipedia энциклопедиясы</a></li>
+                        <li><a href="https://kitap.kz" target="_blank" class="hover:text-amber-450 transition">Kitap.kz электронды кітапханасы</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-900 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-600 gap-4">
+                <p>&copy; 2026. Ыбырай Алтынсарин ағартушылық жобасы. 12-студент практикалық жұмысы.</p>
+                <div class="flex gap-4">
+                    <a href="https://github.com" target="_blank" class="hover:text-white transition"><i class="fa-brands fa-github text-lg"></i></a>
+                    <a href="https://infinityfree.com" target="_blank" class="hover:text-white transition"><i class="fa-solid fa-cloud text-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 11. SCROLL TO TOP BUTTON -->
+    <button id="scrollToTopBtn" onclick="scrollToTop()" class="hidden fixed bottom-6 right-6 z-50 bg-amber-700 hover:bg-amber-800 text-white p-3.5 rounded-full shadow-2xl transition-all duration-300 transform translate-y-0 opacity-100 hover:scale-110">
+        <i class="fa-solid fa-arrow-up text-lg"></i>
+    </button>
+
+    <!-- 12. POPUP MODAL FOR POEMS & INFO -->
+    <div id="generalModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
+        <div class="bg-white dark:bg-gray-900 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative border border-amber-100 dark:border-gray-800 animate-slideUp">
+            <button onclick="closeModal()" class="absolute right-4 top-4 text-gray-400 hover:text-gray-600 dark:hover:text-white focus:outline-none">
+                <i class="fa-solid fa-circle-xmark text-2xl"></i>
+            </button>
+            <div id="modalContent" class="space-y-4">
+                <!-- Content will dynamic change via JS -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 13. JAVASCRIPT LOGIC -->
+    <script>
+        // Dark/Light Mode logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleIcon = document.getElementById('theme-toggle-icon');
+        
+        // Check local storage or system preference
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeToggleIcon.className = 'fa-solid fa-sun text-lg text-amber-400';
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeToggleIcon.className = 'fa-solid fa-moon text-lg';
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+                themeToggleIcon.className = 'fa-solid fa-moon text-lg';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+                themeToggleIcon.className = 'fa-solid fa-sun text-lg text-amber-400';
+            }
+        });
+
+        // Mobile Menu Logic
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on nav link click
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll to Top logic
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+        window.onscroll = function() {
+            if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
+                scrollToTopBtn.classList.remove('hidden');
+            } else {
+                scrollToTopBtn.classList.add('hidden');
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Switching tabs for creative work
+        function switchTab(tab) {
+            const poemsTab = document.getElementById('tab-poems');
+            const storiesTab = document.getElementById('tab-stories');
+            const btnPoems = document.getElementById('btn-poems');
+            const btnStories = document.getElementById('btn-stories');
+
+            if (tab === 'poems') {
+                poemsTab.classList.remove('hidden');
+                storiesTab.classList.add('hidden');
+                btnPoems.className = 'w-1/2 py-2 text-xs md:text-sm font-bold rounded-lg bg-amber-700 text-white shadow transition-all';
+                btnStories.className = 'w-1/2 py-2 text-xs md:text-sm font-bold rounded-lg text-amber-900 dark:text-amber-100 hover:bg-amber-50 dark:hover:bg-gray-700 transition-all';
+            } else {
+                poemsTab.classList.add('hidden');
+                storiesTab.classList.remove('hidden');
+                btnStories.className = 'w-1/2 py-2 text-xs md:text-sm font-bold rounded-lg bg-amber-700 text-white shadow transition-all';
+                btnPoems.className = 'w-1/2 py-2 text-xs md:text-sm font-bold rounded-lg text-amber-900 dark:text-amber-100 hover:bg-amber-50 dark:hover:bg-gray-700 transition-all';
+            }
+        }
+
+        // Photo Slider Data
+        const sliderData = [
+            {
+                image: "https://placehold.co/800x450/854d0e/ffffff?text=Торғай+мектебі+(1864+жыл)",
+                title: "Торғай бастауыш қазақ мектебі",
+                description: "Ыбырай Алтынсарин Торғай қаласында ашқан алғашқы мектеп ғимаратының тарихи көрінісі."
+            },
+            {
+                image: "https://placehold.co/800x450/065f46/ffffff?text=Кітапхана+және+Оқу+бөлмесі",
+                title: "Тұңғыш қазақ хрестоматиясы",
+                description: "Ыбырай жазған 'Қырғыз (қазақ) хрестоматиясы' кітабының алғашқы беті мен оқу үлгісі."
+            },
+            {
+                image: "https://placehold.co/800x450/3b82f6/ffffff?text=Ырғыз+Қыздар+училищесі",
+                title: "Ырғыз орыс-қазақ қыздар училищесі",
+                description: "1888 жылы қазақ қыздарының білім алуы үшін құрылған тарихи пансион."
+            }
+        ];
+
+        let currentSlide = 0;
+        const sliderImg = document.getElementById('slider-image');
+        const sliderTitle = document.getElementById('slider-title');
+        const sliderDesc = document.getElementById('slider-description');
+        const indicators = document.querySelectorAll('.slider-indicator');
+
+        function updateSlider() {
+            sliderImg.src = sliderData[currentSlide].image;
+            sliderTitle.innerText = sliderData[currentSlide].title;
+            sliderDesc.innerText = sliderData[currentSlide].description;
+            
+            indicators.forEach((ind, index) => {
+                if (index === currentSlide) {
+                    ind.className = 'slider-indicator w-3 h-3 rounded-full bg-amber-700 cursor-pointer';
+                } else {
+                    ind.className = 'slider-indicator w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-700 cursor-pointer';
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % sliderData.length;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + sliderData.length) % sliderData.length;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+
+        // Accordion functionality for Facts
+        function toggleAccordion(id) {
+            const content = document.getElementById(`accordion-content-${id}`);
+            const icon = document.getElementById(`accordion-icon-${id}`);
+
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.className = 'fa-solid fa-chevron-up text-amber-700 transition-transform';
+            } else {
+                content.classList.add('hidden');
+                icon.className = 'fa-solid fa-chevron-down text-amber-700 transition-transform';
+            }
+        }
+
+        // Detailed Content for Modals
+        const modalData = {
+            'kel-balalar': {
+                title: 'Кел, балалар, оқылық! (Өлең)',
+                body: `<div class="font-mono text-gray-700 dark:text-gray-300 text-sm whitespace-pre-line leading-relaxed text-center">
+                    Бір Тәңіріне сиынып,
+                    Кел, балалар, оқылық!
+                    Оқығанды көңілге,
+                    Ықыласпен тоқылық.
+
+                    Оқысаңыз, балалар,
+                    Шамнан шырақ жағылар,
+                    Тілегенің алдыңнан,
+                    Іздемей-ақ табылар.
+
+                    Кел, балалар, оқылық,
+                    Қатардан артқа қалмайық.
+                    Мал-дәулеттің қызығын,
+                    Біліммен ғана табайық.
+                    
+                    Жолы болар жігіттің,
+                    Оқуы болар серігі.
+                    Ақыл-айла жиғаның,
+                    Өнердің болар өрісі!
+                </div>`
+            },
+            'oner-bilim': {
+                title: 'Өнер-білім бар жұрттар (Өлең)',
+                body: `<div class="font-mono text-gray-700 dark:text-gray-300 text-sm whitespace-pre-line leading-relaxed text-center">
+                    Өнер-білім бар жұрттар,
+                    Тастан сарай салғызды.
+                    Айылын жимай ат мінді,
+                    Су үстінде жүзгізді.
+
+                    Күн тимейтін жерлерден,
+                    Хабар алып тұрғызды.
+                    Атқан оғы мүлт кетпей,
+                    Жер түбінен сызғызды.
+
+                    Бұл істердің бәрі де,
+                    Оқуменен табылды.
+                    Оқымаған надандар,
+                    Қараңғыда қабынды!
+                </div>`
+            },
+            'ozen': {
+                title: 'Өзен (Өлеңнен үзінді)',
+                body: `<div class="font-mono text-gray-700 dark:text-gray-300 text-sm whitespace-pre-line leading-relaxed text-center">
+                    Таулардан өзен ағар сарқыраған,
+                    Тал-терек жапырағы жарқыраған.
+                    Секіріп, ойнап шыққан балдырғандар,
+                    Су ішіп, бетін жуып салқындаған.
+
+                    Маңында жасыл майса гүлдері бар,
+                    Құлпырған табиғаттың түрлері бар.
+                    Сұлу боп мөлдіреген судың бойы,
+                    Жанында бұлбұл құстың үндері бар...
+                </div>`
+            },
+            'ake-bala': {
+                title: 'Әке мен бала (Әңгіме)',
+                body: `<p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed text-justify">
+                    Бір әке мен бала жолда келе жатып, таға тауып алады. Әкесі баласына "тағаны ал" десе, баласы "бір темірге бола несіне иілейін" деп алмайды. Әкесі тағаны өзі көтеріп, оны кейін шие жемісіне айырбастап, жолда қалаған кезінде бір-бірлеп баласының алдына тастап отырады. Баласы әр шиені иіліп жерден алып жейді.
+                    <br><br>
+                    Сонда әкесі баласына күліп қарап: 
+                    <strong class="text-amber-700">"Көрдің бе, егер де тағаны алуға бір рет қана иілгеніңде, жүз рет иіліп шиені термес едің. Еңбектен қашсаң, одан да үлкен қиындыққа тап боласың"</strong> - деп түсіндіреді.
+                </p>`
+            },
+            'bagsha-agash': {
+                title: 'Бақша ағаштары (Әңгіме)',
+                body: `<p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed text-justify">
+                    Жас шыбықтар мен үлкен ағаштар туралы әңгіме. Күтімі жақсы, түзу өскен ағаш пен күтім көрмей қисық өскен ағаштың айырмашылығын көрсете отырып, Ыбырай бала тәрбиесінің жас кезінен маңызды екендігін суреттейді.
+                    <br><br>
+                    Егер жас шыбықты басынан дұрыстап бағыттап, түзу өсуін қадағаласа, ол келешекте зәулім әрі пайдалы бәйтерекке айналады. Ал жас кезінде күтімсіз қалып, қисық өскен ағашты кейін түзеу мүмкін емес, ол тек отынға ғана жарайды. Сол сияқты адам баласы да жас кезінен тәртіп пен білімге үйренуі тиіс.
+                </p>`
+            },
+            'seitkul': {
+                title: 'Қыпшақ Сейітқұл (Реалистік шығарма)',
+                body: `<p class="text-sm text-gray-705 dark:text-gray-300 leading-relaxed text-justify">
+                    Көшпелі қазақ тұрмысынан отырықшылық пен диқаншылыққа, еңбекқорлыққа ауысудың маңыздылығын сипаттайтын реалистік туынды. Сейітқұлдың өзінің еңбегі арқылы үлкен елді асырап, байлыққа жеткізуі.
+                    <br><br>
+                    Бұл шығарма қазақтарды мал соңынан босқа жүрмей, жер өңдеп, егін егіп, тұрақты баспана орнатуға үндейді. Сейітқұл өзінің еңбекқорлығы мен адалдығының арқасында тек өз отбасын емес, бүкіл ауылдастарын бай әрі берекелі өмірге бастады.
+                </p>`
+            },
+            'schoolModal': {
+                title: 'Тұңғыш қазақ мектебінің ашылу тарихы',
+                body: `<p class="text-sm text-gray-705 dark:text-gray-300 leading-relaxed text-justify">
+                    Торғай бастауыш қазақ мектебі 1864 жылы Ыбырайдың ерен еңбегімен салтанатты түрде ашылды. Ресми патша өкіметінен рұқсат алып, қаражат бөлгізу және қазақ байларынан демеушілік қаражат жинау өте күрделі болды.
+                    <br><br>
+                    Ыбырай бұл мектепті ашу үшін Орынбордан Торғайға жаяу қатынап, әрбір кірпішін өз қолымен қалауға көмектесті. Алғашқы жылы мектепке тек 14 бала қабылданып, оларға оқу-жазу, математика және еңбек негіздері үйретілді.
+                </p>`
+            }
+        };
+
+        const generalModal = document.getElementById('generalModal');
+        const modalContent = document.getElementById('modalContent');
+
+        function openPoemModal(key) {
+            const data = modalData[key];
+            if (!data) return;
+
+            modalContent.innerHTML = `
+                <h3 class="text-2xl font-black text-gray-900 dark:text-white mb-4 border-b border-amber-100 dark:border-gray-800 pb-2">${data.title}</h3>
+                <div class="max-h-[350px] overflow-y-auto pr-2">
+                    ${data.body}
+                </div>
+            `;
+            generalModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // prevent bg scroll
+        }
+
+        function openModal(key) {
+            openPoemModal(key);
+        }
+
+        function closeModal() {
+            generalModal.classList.add('hidden');
+            document.body.style.overflow = 'auto'; // restore scroll
+        }
+
+        // Close modal on click outside content
+        generalModal.addEventListener('click', (e) => {
+            if (e.target === generalModal) {
+                closeModal();
+            }
+        });
+
+        // Handling contact submit
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const alertBox = document.getElementById('contact-alert');
+            
+            // Show alert without breaking experience with window.alert
+            alertBox.classList.remove('hidden');
+            
+            // Clear input forms
+            document.getElementById('contactForm').reset();
+            
+            // Scroll dynamically to alert
+            alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Hide alert after 5 seconds
+            setTimeout(() => {
+                alertBox.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Generator of Git commands dynamically updated
+        function generateGitGuide() {
+            const studentName = document.getElementById('student-name').value || "Сіздің есіміңіз";
+            const gitUser = document.getElementById('github-user').value || "username";
+            const subDom = document.getElementById('subdomain').value || "ybyrai-project";
+
+            const codeBlock = document.getElementById('git-code-block');
+            codeBlock.innerText = `
+# =======================================================
+# ПРАКТИКАЛЫҚ ЖҰМЫС ЕСЕБІ: 12-студент (${studentName})
+# Тақырыбы: Ыбырай Алтынсарин - қазақтың алғашқы ағартушысы
+# =======================================================
+
+# 1. Компьютерде жұмыс папкасын құрыңыз және оған өтіңіз:
+mkdir ${subDom}-project
+cd ${subDom}-project
+
+# 2. GitHub-тан клондаңыз (Репозиторий сілтемесін ауыстыруға болады):
+git clone https://github.com/${gitUser}/${subDom}-website.git
+cd ${subDom}-website
+
+# 3. index.html файлын осы папкаға сақтаңыз.
+
+# 4. Файлдарды GitHub репозиторийіне жіберіңіз:
+git add .
+git commit -m "${studentName} - Ыбырай Алтынсарин сайты"
+git push origin main
+
+# =======================================================
+# Қорғау және Тексеру сілтемелері:
+# GitHub URL: https://github.com/${gitUser}/${subDom}-website
+# Хостинг URL: http://${subDom}.rf.gd немесе http://${subDom}.infinityfreeapp.com
+# =======================================================
+            `;
+        }
+
+        // Copy Code blocks helper
+        function copyToClipboard(elementId) {
+            const codeEl = document.getElementById(elementId);
+            const textToCopy = codeEl.innerText;
+
+            // Create temporary input element
+            const tempInput = document.createElement("textarea");
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            // Give subtle feedback
+            const copyBtn = document.querySelector(`[onclick="copyToClipboard('${elementId}')"]`);
+            const prevText = copyBtn.innerHTML;
+            copyBtn.innerHTML = `<i class="fa-solid fa-check"></i> Көшірілді!`;
+            setTimeout(() => {
+                copyBtn.innerHTML = prevText;
+            }, 2000);
+        }
+
+        // Initialize Slider
+        updateSlider();
+    </script>
+</body>
+</html>
